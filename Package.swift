@@ -12,9 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Manifest", targets: ["Manifest"]),
-
-        .library(name: "Manifest Test Support", targets: ["Manifest Test Support"]),
+        .library(name: "Manifest", targets: ["Manifest"])
     ],
     traits: [
         .trait(name: "Parser", description: "Absorbed Parser integration")
@@ -37,19 +35,11 @@ let package = Package(
             path: "Sources/Manifest"
         ),
 
-        .target(
-            name: "Manifest Test Support",
-            dependencies: [
-                .target(name: "Manifest")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Manifest Tests",
             dependencies: [
                 .product(name: "Path", package: "path"),
                 .target(name: "Manifest"),
-                .target(name: "Manifest Test Support"),
             ],
             path: "Tests/Manifest Tests"
         ),
