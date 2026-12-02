@@ -14,7 +14,6 @@ let package = Package(
     products: [
         .library(name: "Manifest", targets: ["Manifest"]),
 
-        .library(name: "Manifest Foundation Integration", targets: ["Manifest Foundation Integration"]),
         .library(name: "Manifest Test Support", targets: ["Manifest Test Support"]),
     ],
     traits: [
@@ -38,13 +37,6 @@ let package = Package(
             path: "Sources/Manifest"
         ),
 
-        .target(
-            name: "Manifest Foundation Integration",
-            dependencies: [
-                .target(name: "Manifest")
-            ],
-            path: "Sources/Manifest Foundation Integration"
-        ),
         .target(
             name: "Manifest Test Support",
             dependencies: [
