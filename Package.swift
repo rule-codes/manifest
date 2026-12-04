@@ -27,9 +27,9 @@ let package = Package(
         .target(
             name: "Manifest",
             dependencies: [
-                .product(name: "ASCII", package: "ascii", condition: .when(traits: ["Parser"])),
-                .product(name: "Cursor", package: "cursor", condition: .when(traits: ["Parser"])),
-                .product(name: "Parser", package: "parser", condition: .when(traits: ["Parser"])),
+                .product(name: "ASCII", package: "ascii"),
+                .product(name: "Cursor", package: "cursor"),
+                .product(name: "Parser", package: "parser"),
                 .product(name: "Path", package: "path"),
             ],
             path: "Sources/Manifest"
@@ -42,11 +42,6 @@ let package = Package(
                 .target(name: "Manifest"),
             ],
             path: "Tests/Manifest Tests"
-        ),
-        .testTarget(
-            name: "Absorbed swift-manifest-byte-parser Manifest Byte Parser Tests",
-            dependencies: [.target(name: "Manifest")],
-            path: "Tests/Absorbed/swift-manifest-byte-parser/Manifest Byte Parser Tests"
         ),
     ],
     swiftLanguageModes: [.v6]
