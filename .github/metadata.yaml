@@ -1,9 +1,0 @@
-description: "Manifest — L1 abstractions for file-scope typed-value manifests: loader configuration, driver-shim dependencies, and byte-level `// parent: <URL>` directive scanning."
-topics:
-  - primitives
-  - manifest
-  - configuration
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: atom
