@@ -4,80 +4,53 @@ extension Manifest {
 }
 
 #if Parser
-    internal import ASCII
-    internal import Cursor
-    internal import Parser
-
     extension Manifest.Parent {
 
         public static func scan(
             in source: borrowing Swift::String
         ) -> [Swift::UInt8]? {
-            var lineBuffer: [Swift::UInt8] = []
-            lineBuffer.reserveCapacity(128)
+            let utf8 = source.utf8
+            var lineStart = utf8.startIndex
             var lineCount = 0
-            for byte in source.utf8 {
-                if byte == 0x0A {
-                    if let urlBytes = parse(lineBuffer[...]) {
-                        return urlBytes
-                    }
-                    lineCount += 1
-                    if lineCount >= 30 { return nil }
-                    lineBuffer.removeAll(keepingCapacity: true)
-                } else {
-                    lineBuffer.append(byte)
+            while lineStart < utf8.endIndex {
+                var lineEnd = lineStart
+                while lineEnd < utf8.endIndex, utf8[lineEnd] != 0x0A {
+                    utf8.formIndex(after: &lineEnd)
                 }
-            }
-            if lineCount < 30 {
-                return parse(lineBuffer[...])
+                if let urlBytes = parse(utf8[lineStart..<lineEnd]) {
+                    return urlBytes
+                }
+                guard lineEnd < utf8.endIndex else { return nil }
+                lineCount += 1
+                if lineCount >= 30 { return nil }
+                lineStart = utf8.index(after: lineEnd)
             }
             return nil
         }
 
         @inline(__always)
         private static func parse(
-            _ line: Swift::ArraySlice<Swift::UInt8>
+            _ line: Swift::Substring.UTF8View
         ) -> [Swift::UInt8]? {
-            var input = Array(line)[...]
-
-            while let first = input.first,
-                first == 0x20
-                    || first == 0x09
-            {
-
-                _ = input.next()
-            }
-
-            do {
-                try [Swift::UInt8].Parser<Swift::ArraySlice<Swift::UInt8>>(
-                    Swift::Array("// parent:".utf8)
-                ).parse(&input)
-            } catch {
-                return nil
-            }
-
-            while let first = input.first,
-                first == 0x20
-                    || first == 0x09
-            {
-
-                _ = input.next()
-            }
-
-            var urlBytes: [Swift::UInt8] = []
-            urlBytes.reserveCapacity(64)
-            while let first = input.first {
-                if first == 0x20
-                    || first == 0x09
-                    || first == 0x0D
-                {
-                    break
+            var index = line.startIndex
+            func skipBlanks() {
+                while index < line.endIndex, line[index] == 0x20 || line[index] == 0x09 {
+                    line.formIndex(after: &index)
                 }
-                urlBytes.append(first)
-
-                _ = input.next()
             }
-            return urlBytes.isEmpty ? nil : urlBytes
+            skipBlanks()
+            for expected in "// parent:".utf8 {
+                guard index < line.endIndex, line[index] == expected else { return nil }
+                line.formIndex(after: &index)
+            }
+            skipBlanks()
+            let start = index
+            while index < line.endIndex {
+                let byte = line[index]
+                if byte == 0x20 || byte == 0x09 || byte == 0x0D { break }
+                line.formIndex(after: &index)
+            }
+            return start == index ? nil : [Swift::UInt8](line[start..<index])
         }
     }
 #endif
