@@ -1,3 +1,4 @@
+import Kernel_File
 import Manifest
 import Path
 import Testing
@@ -17,7 +18,7 @@ extension Manifest.Configuration.`Manifest configurations preserve supplied sett
     func `Configuration constructs with all parameters`() throws {
         let configuration = Manifest.Configuration(
             root: "/tmp/example",
-            filename: "Lint.swift",
+            filename: try Path.Component("Lint.swift"),
             binding: "manifest",
             dependencies: [
                 Manifest.Dependency(
@@ -29,17 +30,17 @@ extension Manifest.Configuration.`Manifest configurations preserve supplied sett
             ]
         )
         #expect(configuration.root == "/tmp/example")
-        #expect(configuration.filename == "Lint.swift")
+        #expect(configuration.filename.string == "Lint.swift")
         #expect(configuration.binding == "manifest")
         #expect(configuration.dependencies.count == 1)
         #expect(configuration.toolchain == nil)
     }
 
     @Test
-    func `Configuration accepts an explicit toolchain override`() {
+    func `Configuration accepts an explicit toolchain override`() throws {
         let configuration = Manifest.Configuration(
             root: "/tmp/example",
-            filename: "Lint.swift",
+            filename: try Path.Component("Lint.swift"),
             binding: "manifest",
             dependencies: [],
             toolchain: "/usr/bin/swift"

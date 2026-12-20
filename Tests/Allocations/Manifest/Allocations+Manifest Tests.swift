@@ -1,5 +1,6 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
+    import Kernel_File
     import Manifest
     import Path
     import Testing
@@ -15,11 +16,12 @@
         }
 
         @Test
-        func `Manifest Configuration init`() {
+        func `Manifest Configuration init`() throws {
+            let filename = try Path.Component("Lint.swift")
             let dependencies = [Manifest.Dependency(path: "/tmp/package", name: "package", product: "Product", imports: [])]
             Self.record("Manifest.Configuration.init(root:filename:binding:dependencies:toolchain:)", expected: 0) {
                 Benchmark.consume(
-                    Manifest.Configuration(root: "/tmp", filename: "Lint.swift", binding: "manifest", dependencies: dependencies)
+                    Manifest.Configuration(root: "/tmp", filename: filename, binding: "manifest", dependencies: dependencies)
                 )
             }
         }

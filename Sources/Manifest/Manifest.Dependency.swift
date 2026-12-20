@@ -1,3 +1,4 @@
+public import Package
 public import Path
 
 extension Manifest {
@@ -8,14 +9,14 @@ extension Manifest {
 
         public let name: Swift::String
 
-        public let product: Swift::String
+        public let product: Package::Package.Product.Name
 
         public let imports: [Swift::String]
 
         public init(
             path: Path::Path,
             name: Swift::String,
-            product: Swift::String,
+            product: Package::Package.Product.Name,
             imports: [Swift::String]
         ) {
             self.path = path

@@ -1,10 +1,13 @@
+public import Kernel_File
+public import Path
+
 extension Manifest {
 
     public struct Configuration: Swift::Sendable {
 
         public let root: Swift::String
 
-        public let filename: Swift::String
+        public let filename: Path::Path.Component
 
         public let binding: Swift::String
 
@@ -14,7 +17,7 @@ extension Manifest {
 
         public init(
             root: Swift::String,
-            filename: Swift::String,
+            filename: Path::Path.Component,
             binding: Swift::String,
             dependencies: [Dependency],
             toolchain: Swift::String? = nil

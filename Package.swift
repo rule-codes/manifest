@@ -20,6 +20,8 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/ascii", branch: "main"),
         .package(url: "https://github.com/rule-codes/cursor", branch: "main"),
+        .package(url: "https://github.com/rule-codes/kernel", branch: "main"),
+        .package(url: "https://github.com/rule-codes/package", branch: "main"),
         .package(url: "https://github.com/rule-codes/parser", branch: "main"),
         .package(url: "https://github.com/rule-codes/path", branch: "main"),
     ],
@@ -29,6 +31,8 @@ let package = Package(
             dependencies: [
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Cursor", package: "cursor"),
+                .product(name: "Kernel File", package: "kernel"),
+                .product(name: "Package", package: "package"),
                 .product(name: "Parser", package: "parser"),
                 .product(name: "Path", package: "path"),
             ],
