@@ -3,7 +3,7 @@ public import Path
 
 extension Manifest {
 
-    public struct Configuration: Swift::Sendable {
+    public struct Configuration: Swift::Hashable, Swift::Sendable {
 
         public let root: Swift::String
 
