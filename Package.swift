@@ -24,6 +24,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/package", branch: "main"),
         .package(url: "https://github.com/rule-codes/parser", branch: "main"),
         .package(url: "https://github.com/rule-codes/path", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -35,6 +36,7 @@ let package = Package(
                 .product(name: "Package", package: "package"),
                 .product(name: "Parser", package: "parser"),
                 .product(name: "Path", package: "path"),
+                .product(name: "Product Macro", package: "product"),
             ],
             path: "Sources/Manifest"
         ),
