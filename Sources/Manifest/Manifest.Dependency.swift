@@ -13,16 +13,20 @@ extension Manifest {
 
         public let imports: [Swift::String]
 
+        public let traits: [Swift::String]
+
         public init(
             path: Path::Path,
             name: Swift::String,
             product: Package::Package.Product.Name,
-            imports: [Swift::String]
+            imports: [Swift::String],
+            traits: [Swift::String] = []
         ) {
             self.path = path
             self.name = name
             self.product = product
             self.imports = imports
+            self.traits = traits
         }
     }
 }
