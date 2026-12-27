@@ -9,48 +9,49 @@ extension Manifest {
         public static func scan(
             in source: borrowing Swift::String
         ) -> [Swift::UInt8]? {
-            let utf8 = source.utf8
-            var lineStart = utf8.startIndex
-            var lineCount = 0
-            while lineStart < utf8.endIndex {
-                var lineEnd = lineStart
-                while lineEnd < utf8.endIndex, utf8[lineEnd] != 0x0A {
-                    utf8.formIndex(after: &lineEnd)
-                }
-                if let urlBytes = parse(utf8[lineStart..<lineEnd]) {
-                    return urlBytes
-                }
-                guard lineEnd < utf8.endIndex else { return nil }
-                lineCount += 1
-                if lineCount >= 30 { return nil }
-                lineStart = utf8.index(after: lineEnd)
+            let bytes = source.utf8Span.span
+            var index = 0
+            for _ in 0..<30 {
+                if let value = parse(bytes, from: index) { return value }
+                var byte: Swift::UInt8
+                repeat {
+                    guard index < bytes.count else { return nil }
+                    byte = bytes[index]
+                    index += 1
+                } while byte != 0x0A
             }
             return nil
         }
 
         @inline(__always)
         private static func parse(
-            _ line: Swift::Substring.UTF8View
+            _ bytes: Swift::Span<Swift::UInt8>,
+            from start: Swift::Int
         ) -> [Swift::UInt8]? {
-            var index = line.startIndex
-            func skipBlanks() {
-                while index < line.endIndex, line[index] == 0x20 || line[index] == 0x09 {
-                    line.formIndex(after: &index)
-                }
-            }
-            skipBlanks()
+            var index = start
+            while index < bytes.count, isBlank(bytes[index]) { index += 1 }
             for expected in "// parent:".utf8 {
-                guard index < line.endIndex, line[index] == expected else { return nil }
-                line.formIndex(after: &index)
+                guard index < bytes.count, bytes[index] == expected else { return nil }
+                index += 1
             }
-            skipBlanks()
-            let start = index
-            while index < line.endIndex {
-                let byte = line[index]
-                if byte == 0x20 || byte == 0x09 || byte == 0x0D { break }
-                line.formIndex(after: &index)
-            }
-            return start == index ? nil : [Swift::UInt8](line[start..<index])
+            while index < bytes.count, isBlank(bytes[index]) { index += 1 }
+            var end = index
+            while end < bytes.count, !isEnd(bytes[end]) { end += 1 }
+            guard index < end, end <= bytes.count else { return nil }
+            var value: [Swift::UInt8] = []
+            value.reserveCapacity(end - index)
+            for position in index..<end { value.append(bytes[position]) }
+            return value
+        }
+
+        @inline(__always)
+        private static func isBlank(_ byte: Swift::UInt8) -> Swift::Bool {
+            byte == 0x20 || byte == 0x09
+        }
+
+        @inline(__always)
+        private static func isEnd(_ byte: Swift::UInt8) -> Swift::Bool {
+            isBlank(byte) || byte == 0x0D || byte == 0x0A
         }
     }
 #endif
