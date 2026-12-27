@@ -30,11 +30,11 @@ let package = Package(
         .target(
             name: "Manifest",
             dependencies: [
-                .product(name: "ASCII", package: "ascii"),
-                .product(name: "Cursor", package: "cursor"),
+                .product(name: "ASCII", package: "ascii", condition: .when(traits: ["Parser"])),
+                .product(name: "Cursor", package: "cursor", condition: .when(traits: ["Parser"])),
                 .product(name: "Kernel File", package: "kernel"),
                 .product(name: "Package", package: "package"),
-                .product(name: "Parser", package: "parser"),
+                .product(name: "Parser", package: "parser", condition: .when(traits: ["Parser"])),
                 .product(name: "Path", package: "path"),
                 .product(name: "Product Macro", package: "product"),
             ],
